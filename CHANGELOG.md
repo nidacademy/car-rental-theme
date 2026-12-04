@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- **New blog design.** Blog page with search, category buttons with counts and cards with author, date and reading time. Articles have a photo header, reading progress bar, table of contents, share buttons, author box, booking box and previous / next links.
+- **Blog sidebar** (Appearance → Widgets → Blog sidebar) next to articles. Add any widget, including three new ones: Find your car, Articles with pictures and Cars. While it is empty, a ready-made sidebar is shown.
+- **Customize → Blog:** sidebar position on the blog page and on articles, sticky sidebar, cards per row, card style, featured article, article header style, and switches for the progress bar, table of contents, reading time, author, share buttons, related articles and booking box, plus the blog accent colour.
+- Blog search results use the blog layout.
+
 ## 1.3.0
 
 - **Book now stays visible on booked cars.** When every car of a model is booked, the button reads "Book other dates" and the booking calendar offers the free days, so customers can book after the current rental without waiting.

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EXOTIC_CARS_VERSION', '1.3.0' );
+define( 'EXOTIC_CARS_VERSION', '1.3.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
