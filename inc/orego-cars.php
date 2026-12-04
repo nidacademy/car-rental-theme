@@ -114,7 +114,7 @@ function orego_car_details_box( $post ) {
 		.og-admin-help{color:#646970;margin:12px 0 0}
 	</style>
 	<div class="og-admin-grid">
-		<p><label for="og_price">السعر اليومي ($) *</label><input type="number" step="0.01" min="0" name="og_price" id="og_price" value="<?php echo esc_attr( $d['price'] ); ?>" required></p>
+		<p><label for="og_price"><span>السعر اليومي</span> <span class="notranslate">(<?php echo esc_html( function_exists( 'orego_base_symbol' ) ? orego_base_symbol() : '$' ); ?>)</span> *</label><input type="number" step="0.01" min="0" name="og_price" id="og_price" value="<?php echo esc_attr( $d['price'] ); ?>" required></p>
 		<p><label for="og_year">سنة الصنع</label><input type="number" min="1990" max="2100" name="og_year" id="og_year" value="<?php echo esc_attr( $d['year'] ); ?>"></p>
 		<p><label for="og_seats">عدد المقاعد</label><input type="number" min="1" max="20" name="og_seats" id="og_seats" value="<?php echo esc_attr( $d['seats'] ); ?>"></p>
 		<p><label for="og_trans">ناقل الحركة</label><?php echo $sel( 'og_trans', $opt['trans'], $d['trans'] ); // phpcs:ignore ?></p>
@@ -189,7 +189,7 @@ add_action( 'manage_orego_car_posts_custom_column', function ( $col, $id ) {
 	}
 	if ( 'og_price' === $col ) {
 		$p = get_post_meta( $id, 'og_price', true );
-		echo '' === $p ? '<span style="color:#b32d2e">غير محدد</span>' : esc_html( '$' . number_format( (float) $p, 2 ) );
+		echo '' === $p ? '<span style="color:#b32d2e">غير محدد</span>' : esc_html( function_exists( 'orego_base_money' ) ? orego_base_money( $p, 2 ) : '$' . number_format( (float) $p, 2 ) );
 	}
 }, 10, 2 );
 
@@ -551,6 +551,9 @@ function orego_car_bookings( $id ) {
 
 function orego_money( $v, $dec = true ) {
 	$v = (float) $v;
+	if ( function_exists( 'orego_base_money' ) ) { // booking system currency; the header switcher converts it for visitors
+		return orego_base_money( $v, $dec || floor( $v ) != $v ? 2 : 0 );
+	}
 	return '$' . ( $dec || floor( $v ) != $v ? number_format( $v, 2 ) : number_format( $v, 0 ) );
 }
 
@@ -835,18 +838,16 @@ function orego_car_main( $id, $d, $opt ) {
 			</ul>
 
 			<?php
-			// Every car of this model booked (today, or on the searched dates): no booking button until one is back.
+			// Every car of this model booked (today, or on the searched dates): keep "Book now", the booking calendar only offers free days.
 			$og_res = function_exists( 'orego_car_reserved_label' ) ? orego_car_reserved_label( $id ) : '';
 			?>
-			<div class="ogx-cta<?php echo $og_res ? ' is-unavailable' : ''; ?>">
+			<div class="ogx-cta<?php echo $og_res ? ' is-booked' : ''; ?>">
+				<a class="ogx-rent" href="<?php echo esc_url( function_exists( 'orego_booking_url' ) ? add_query_arg( function_exists( 'orego_trip_args' ) ? orego_trip_args() : array(), orego_booking_url( $id ) ) : 'mailto:' . $email . '?subject=' . rawurlencode( 'Booking request: ' . $name ) ); ?>"><span><?php echo esc_html( $og_res ? 'Book other dates' : 'Book now' ); ?></span><?php echo orego_icon( 'arrow', 20 ); // phpcs:ignore ?></a>
 			<?php if ( $og_res ) : ?>
-				<button type="button" class="ogx-rent is-unavailable" disabled aria-disabled="true"><span>Car not available</span></button>
 				<p class="ogx-back-on"><?php
 				$og_next = ( 0 === strpos( $og_res, 'Reserved on' ) || ! function_exists( 'orego_car_next_free' ) ) ? '' : orego_car_next_free( $id );
-				echo esc_html( $og_next ? 'Available again from ' . date_i18n( 'l j F', strtotime( $og_next . ' 12:00:00' ) ) : 'Not available on your dates. Try other dates.' );
+				echo esc_html( $og_next ? 'Booked until ' . date_i18n( 'l j F', strtotime( $og_next . ' 12:00:00' ) ) . '. Pick any free dates in the next step.' : 'Booked on your dates. Pick other free dates in the next step.' );
 				?></p>
-			<?php else : ?>
-				<a class="ogx-rent" href="<?php echo esc_url( function_exists( 'orego_booking_url' ) ? add_query_arg( function_exists( 'orego_trip_args' ) ? orego_trip_args() : array(), orego_booking_url( $id ) ) : 'mailto:' . $email . '?subject=' . rawurlencode( 'Booking request: ' . $name ) ); ?>"><span>Book now</span><?php echo orego_icon( 'arrow', 20 ); // phpcs:ignore ?></a>
 			<?php endif; ?>
 			</div>
 			<p class="ogx-note"><?php echo esc_html( $dist ); ?> miles included per day · Free delivery · Free cancellation up to 48 hours before pick-up</p>
@@ -1110,7 +1111,7 @@ function orego_car_meta_tags( $post, $d, $opt ) {
 		$ld['image'] = $img[0];
 	}
 	if ( '' !== $d['price'] ) {
-		$ld['offers'] = array( '@type' => 'Offer', 'price' => number_format( (float) $d['price'], 2, '.', '' ), 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => $url );
+		$ld['offers'] = array( '@type' => 'Offer', 'price' => number_format( (float) $d['price'], 2, '.', '' ), 'priceCurrency' => function_exists( 'orego_base_cur' ) ? orego_base_cur() : 'USD', 'availability' => 'https://schema.org/InStock', 'url' => $url );
 	}
 	$out .= '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 	return $out;

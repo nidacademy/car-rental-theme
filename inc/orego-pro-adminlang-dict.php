@@ -248,6 +248,7 @@ function orego_admin_dict_raw() {
 		'Copy created as a draft.' => array( 'Copie créée en brouillon.', 'Copia creada como borrador.', 'Kopie als Entwurf erstellt.', 'Copia creata come bozza.', 'Cópia criada como rascunho.' ),
 		'Saved.' => array( 'Enregistré.', 'Guardado.', 'Gespeichert.', 'Salvato.', 'Guardado.' ),
 		'Nothing selected.' => array( 'Rien n’est sélectionné.', 'Nada seleccionado.', 'Nichts ausgewählt.', 'Nessuna selezione.', 'Nada selecionado.' ),
+		'Daily price' => array( 'Prix par jour', 'Precio diario', 'Tagespreis', 'Prezzo giornaliero', 'Preço diário' ),
 		'Daily price ($) *' => array( 'Prix par jour ($) *', 'Precio diario ($) *', 'Tagespreis ($) *', 'Prezzo giornaliero ($) *', 'Preço diário ($) *' ),
 		'Year' => array( 'Année', 'Año', 'Baujahr', 'Anno', 'Ano' ),
 		'Seats' => array( 'Places', 'Plazas', 'Sitze', 'Posti', 'Lugares' ),

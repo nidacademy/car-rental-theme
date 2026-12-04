@@ -225,6 +225,7 @@ function orego_admin_lang_page() {
 			<p><button type="submit" class="button button-primary button-hero">Save language</button></p>
 		</form>
 		<p class="description">You can also switch quickly from the admin bar at the top: <b>Bookings: <?php echo esc_html( orego_admin_langs()[ orego_admin_lang() ][0] ); ?></b>.</p>
+		<?php if ( function_exists( 'orego_base_cur_box' ) ) { orego_base_cur_box(); } ?>
 	</div>
 	<style>
 	.ogal-intro{max-width:760px;font-size:14px}

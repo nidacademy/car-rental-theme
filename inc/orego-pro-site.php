@@ -221,7 +221,7 @@ add_filter( 'rank_math/json_ld', function ( $data ) {
 		$ld['image'] = $img;
 	}
 	if ( (float) $d['price'] > 0 ) {
-		$ld['offers'] = array( '@type' => 'Offer', 'price' => number_format( (float) $d['price'], 2, '.', '' ), 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => get_permalink( $p ) );
+		$ld['offers'] = array( '@type' => 'Offer', 'price' => number_format( (float) $d['price'], 2, '.', '' ), 'priceCurrency' => function_exists( 'orego_base_cur' ) ? orego_base_cur() : 'USD', 'availability' => 'https://schema.org/InStock', 'url' => get_permalink( $p ) );
 	}
 	$data['oregoCar'] = $ld;
 	return $data;
@@ -248,7 +248,7 @@ add_action( 'rank_math/vars/register_extra_replacements', function () {
 	};
 	rank_math_register_var_replacement( 'car_price', array( 'name' => 'Car price per day', 'description' => 'Daily price of the car, e.g. $60', 'variable' => 'car_price', 'example' => '$60' ), function () use ( $car ) {
 		$d = $car();
-		return $d && (float) $d['price'] > 0 ? '$' . rtrim( rtrim( number_format( (float) $d['price'], 2, '.', '' ), '0' ), '.' ) : '';
+		return $d && (float) $d['price'] > 0 ? ( function_exists( 'orego_base_money' ) ? orego_base_money( $d['price'] ) : '$' . rtrim( rtrim( number_format( (float) $d['price'], 2, '.', '' ), '0' ), '.' ) ) : '';
 	} );
 	rank_math_register_var_replacement( 'car_type', array( 'name' => 'Car type', 'description' => 'SUV, Sedan, Luxury...', 'variable' => 'car_type', 'example' => 'SUV' ), function () {
 		$t = get_the_terms( get_the_ID(), 'car_type' );

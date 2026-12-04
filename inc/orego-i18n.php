@@ -169,7 +169,7 @@ function orego_i18n_en2ar_dynamic( $s ) {
 /** Arabic -> English for the car editor boxes (written in Arabic). */
 function orego_i18n_ar2en() {
 	return array(
-		'السعر اليومي ($) *' => 'Daily price ($) *', 'سنة الصنع' => 'Year', 'عدد المقاعد' => 'Seats', 'ناقل الحركة' => 'Transmission', 'الوقود' => 'Fuel', 'التقييم (0 إلى 5)' => 'Rating (0 to 5)', 'اتركه فارغًا إن لم يوجد' => 'Leave empty if none', 'الموقع' => 'Location',
+		'السعر اليومي ($) *' => 'Daily price ($) *', 'السعر اليومي' => 'Daily price', 'سنة الصنع' => 'Year', 'عدد المقاعد' => 'Seats', 'ناقل الحركة' => 'Transmission', 'الوقود' => 'Fuel', 'التقييم (0 إلى 5)' => 'Rating (0 to 5)', 'اتركه فارغًا إن لم يوجد' => 'Leave empty if none', 'الموقع' => 'Location',
 		'أوتوماتيك' => 'Automatic', 'يدوي' => 'Manual', 'بنزين' => 'Petrol', 'هجين' => 'Hybrid', 'ديزل' => 'Diesel', 'كهرباء' => 'Electric',
 		'اكتب اسم السيارة في العنوان (مثل: 2026 Toyota Corolla)، واختر الفئة من مربع «الفئات»، وأضف الصورة من «صورة السيارة». تظهر السيارة في الموقع بمجرد النشر.' => 'Write the car name in the title (e.g. 2026 Toyota Corolla), pick its type in the “Car Types” box and set its photo under “Car photo”. The car appears on the website as soon as it is published.',
 		'الصورة الرئيسية تأتي من «صورة السيارة». أضف هنا باقي الصور لتظهر في معرض صفحة السيارة.' => 'The main photo comes from “Car photo”. Add the other photos here to show them in the car page gallery.', 'اختيار الصور' => 'Choose photos', 'إزالة الكل' => 'Remove all', 'صور السيارة' => 'Car photos', 'استخدام الصور' => 'Use photos',

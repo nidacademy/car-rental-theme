@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- **Book now stays visible on booked cars.** When every car of a model is booked, the button reads "Book other dates" and the booking calendar offers the free days, so customers can book after the current rental without waiting.
+- **Customer email settings** (Your Cars → Emails): logo, business name, sender name and email, contact details, colours, and the subject, title and intro of each email. Live preview and "send me a test".
+- **Blog:** blog page with post cards and category filters, article pages in the theme style, a Blog link in the menu and 3 sample posts in the one-click demo.
+- **Booking system currency** (Your Cars → Booking system language): type car prices, deposits and costs in your own currency, and see the dashboard in it. Switching converts saved prices and bookings once; visitors still pick their own currency on the site.
+
 ## 1.2.1
 
 - Tested with WordPress 7.1.

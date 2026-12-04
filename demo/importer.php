@@ -333,6 +333,44 @@ function exotic_cars_import_demo() {
 		}
 	}
 
+	/* 3b. Blog posts (a post with the same address is replaced) */
+	foreach ( (array) ( $d['posts'] ?? array() ) as $bp ) {
+		$cat_ids = array();
+		if ( ! empty( $bp['category'] ) ) {
+			$term = get_term_by( 'name', $bp['category'], 'category' );
+			if ( ! $term ) {
+				$made = wp_insert_term( $bp['category'], 'category' );
+				$term = is_wp_error( $made ) ? null : get_term( $made['term_id'], 'category' );
+			}
+			if ( $term ) {
+				$cat_ids[] = (int) $term->term_id;
+			}
+		}
+		$ex  = get_page_by_path( $bp['slug'], OBJECT, 'post' );
+		$arr = array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'post_title'     => $bp['title'],
+			'post_name'      => $bp['slug'],
+			'post_content'   => $fix( $bp['content'] ),
+			'post_excerpt'   => $bp['excerpt'],
+			'post_date'      => $bp['date'],
+			'post_category'  => $cat_ids,
+			'comment_status' => 'closed',
+		);
+		if ( $ex ) {
+			$arr['ID'] = $ex->ID;
+		}
+		$id = wp_insert_post( wp_slash( $arr ), true );
+		if ( ! is_wp_error( $id ) && ! empty( $bp['thumb'] ) && $mid( $bp['thumb'] ) ) {
+			set_post_thumbnail( $id, $mid( $bp['thumb'] ) );
+		}
+	}
+	$hello = get_page_by_path( 'hello-world', OBJECT, 'post' );
+	if ( $hello && ! empty( $d['posts'] ) ) {
+		wp_trash_post( $hello->ID );
+	}
+
 	/* 4. Cars */
 	foreach ( (array) $d['cars'] as $c ) {
 		$ex  = get_page_by_path( $c['slug'], OBJECT, 'orego_car' );
@@ -477,6 +515,9 @@ function exotic_cars_import_demo() {
 	if ( ! empty( $d['front']['page_on_front'] ) && isset( $page_map[ (int) $d['front']['page_on_front'] ] ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $page_map[ (int) $d['front']['page_on_front'] ] );
+	}
+	if ( ! empty( $d['front']['page_for_posts'] ) && isset( $page_map[ (int) $d['front']['page_for_posts'] ] ) ) {
+		update_option( 'page_for_posts', $page_map[ (int) $d['front']['page_for_posts'] ] );
 	}
 	if ( ! get_option( 'permalink_structure' ) ) {
 		update_option( 'permalink_structure', '/%postname%/' );

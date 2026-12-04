@@ -48,9 +48,12 @@ function orego_langs() {
 
 function orego_rates() {
 	if ( function_exists( 'orego_currency_list' ) ) { // Customize -> Currencies
-		$out = array( 'USD' => 1 );
+		// Rates from the booking system currency (Booking system language page), which is what prices are saved in.
+		$b   = function_exists( 'orego_base_cur' ) ? orego_usd_rate( orego_base_cur() ) : 1;
+		$b   = $b > 0 ? $b : 1;
+		$out = array( 'USD' => 1 / $b );
 		foreach ( orego_currency_enabled() as $c ) {
-			$out[ $c['code'] ] = (float) $c['rate'];
+			$out[ $c['code'] ] = (float) $c['rate'] / $b;
 		}
 		$out['default'] = orego_currency_default();
 		$out['booking'] = $out['default'];

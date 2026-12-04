@@ -122,7 +122,7 @@ add_action( 'wp_head', function () {
 		. '@media (max-width:767px){.og-cars .og-reserved{white-space:normal;align-items:flex-start;bottom:8px;inset-inline-start:8px;max-width:calc(100% - 16px);font-size:11px;padding:5px 10px;border-radius:12px}.og-cars .og-reserved::before{margin-top:4px}}'
 		. 'body .ogx-rent.is-unavailable{width:100%;border:0;font-family:inherit;background:#E5E7EB;color:#6B7280!important;box-shadow:none;cursor:not-allowed;animation:none!important;transform:none!important}'
 		. 'body .ogx-rent.is-unavailable:hover{background:#E5E7EB}'
-		. '.ogx-back-on{margin:8px 0 0;text-align:center;font:600 13px/1.4 Cairo,Tahoma,sans-serif;color:#B91C1C}'
+		. '.ogx-back-on{margin:8px 0 0;text-align:center;font:600 13px/1.4 Cairo,Tahoma,sans-serif;color:#B45309}'
 		. '</style>';
 }, 36 );
 

@@ -17,7 +17,7 @@ function orego_cond_fields() {
 		'km'       => array( 'Mileage per day (0 = unlimited)', 'number', 'km' ),
 		'fuel'     => array( 'Fuel policy', 'select', array( 'full' => 'Full to full', 'same' => 'Same level back', 'prepaid' => 'Prepaid full tank' ) ),
 		'insurance' => array( 'Insurance included', 'text', '' ),
-		'deposit'  => array( 'Security deposit', 'number', '$' ),
+		'deposit'  => array( 'Security deposit', 'number', function_exists( 'orego_base_symbol' ) ? orego_base_symbol() : '$' ),
 		'extra'    => array( 'Other conditions (one per line)', 'textarea', '' ),
 	);
 }

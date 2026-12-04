@@ -67,14 +67,15 @@
 | | |
 |---|---|
 | 🚗 **Fleet manager** | Add cars with photos, specs, features, deposit, minimum days and several units of the same model. |
-| 📅 **Online booking** | Customers pick dates, times and a pick-up place; booked days are hidden automatically. |
+| 📅 **Online booking** | Customers pick dates, times and a pick-up place; booked days are hidden automatically, and booked cars can still be reserved for later dates. |
 | 💳 **Card deposits** | Take a security deposit with Stripe (your own keys), or let customers pay at pick-up. |
 | 💸 **Prices and discounts** | Price per day, weekend days, long-rental discounts and cancellation rules. |
-| 📧 **Customer emails** | Booking confirmation, pick-up and return reminders, and a daily summary for you. |
+| 📧 **Customer emails** | Booking confirmation, pick-up and return reminders, and a daily summary for you. Change the logo, sender, contact details, colours and texts with a live preview. |
 | 📋 **Handover records** | Note fuel, mileage and damage when the car leaves and when it comes back. |
 | 📊 **Dashboard** | Bookings, income and profit at a glance. |
 | 🌍 **7 languages** | English, Arabic (right to left), French, Spanish, German, Italian and Portuguese. |
-| 💱 **Currencies** | Prices switch automatically between the currencies you choose. |
+| 💱 **Currencies** | Type prices in your own currency; visitors switch between the currencies you choose. |
+| 📰 **Blog** | Blog page with categories, article pages and 3 sample posts in the demo. |
 | 🎨 **Customizer** | Header and footer builders, colour themes, car card designs, dark mode and separate desktop / phone settings, all with live preview. |
 | 🧩 **Elementor widgets** | Car listings and brand logos you can drop on any page. |
 | 🪄 **One-click demo** | Appearance → Import demo installs the demo website in about a minute. |

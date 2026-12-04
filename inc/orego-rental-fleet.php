@@ -333,7 +333,7 @@ function orego_maint_page() {
 				<label class="ogm-fld"><span>Car</span><select name="car" required><?php foreach ( $cars as $c ) : ?><option value="<?php echo (int) $c->ID; ?>" <?php selected( $sel, $c->ID ); ?>><?php echo esc_html( $c->post_title ); ?></option><?php endforeach; ?></select></label>
 				<label class="ogm-fld"><span>Type</span><select name="type"><?php foreach ( $types as $k => $v ) : ?><option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $v ); ?></option><?php endforeach; ?></select></label>
 				<label class="ogm-fld"><span>Date</span><input type="date" name="date" value="<?php echo esc_attr( $today ); ?>" required></label>
-				<label class="ogm-fld"><span>Cost</span><span class="ogm-money"><b>$</b><input type="number" name="cost" min="0" step="0.01" placeholder="0.00"></span></label>
+				<label class="ogm-fld"><span>Cost</span><span class="ogm-money"><b class="notranslate"><?php echo esc_html( function_exists( 'orego_base_symbol' ) ? orego_base_symbol() : '$' ); ?></b><input type="number" name="cost" min="0" step="0.01" placeholder="0.00"></span></label>
 				<label class="ogm-fld is-notes"><span>Notes</span><input type="text" name="notes" maxlength="1000" placeholder="Garage, parts, invoice number…"></label>
 			</div>
 			<div class="ogm-off" id="ogm-offbox">
@@ -392,7 +392,7 @@ function orego_maint_page() {
 				<div class="ogm-grid is-dlg">
 					<label class="ogm-fld"><span>Type</span><select name="type"><?php foreach ( $types as $k => $v ) : ?><option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $v ); ?></option><?php endforeach; ?></select></label>
 					<label class="ogm-fld"><span>Date</span><input type="date" name="date" required></label>
-					<label class="ogm-fld"><span>Cost</span><span class="ogm-money"><b>$</b><input type="number" name="cost" min="0" step="0.01" placeholder="0.00"></span></label>
+					<label class="ogm-fld"><span>Cost</span><span class="ogm-money"><b class="notranslate"><?php echo esc_html( function_exists( 'orego_base_symbol' ) ? orego_base_symbol() : '$' ); ?></b><input type="number" name="cost" min="0" step="0.01" placeholder="0.00"></span></label>
 					<label class="ogm-fld is-notes"><span>Notes</span><input type="text" name="notes" maxlength="1000" placeholder="Garage, parts, invoice number…"></label>
 				</div>
 				<div class="ogm-off" id="ogm-e-box">

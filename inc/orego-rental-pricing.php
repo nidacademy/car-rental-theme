@@ -254,7 +254,7 @@ function orego_car_pricing_box( $post ) {
 	echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">';
 
 	echo '<p><label for="og_min_days" style="' . $s . '">Minimum rental (days)</label><input type="number" min="1" max="60" name="og_min_days" id="og_min_days" value="' . esc_attr( $m( 'og_min_days' ) ) . '" style="width:100%" placeholder="1"></p>';
-	echo '<p><label for="og_deposit" style="' . $s . '">Security deposit ($)</label><input type="number" step="1" min="0" name="og_deposit" id="og_deposit" value="' . esc_attr( $m( 'og_deposit' ) ) . '" style="width:100%" placeholder="0 = no deposit"></p>';
+	echo '<p><label for="og_deposit" style="' . $s . '">Security deposit <span class="notranslate">(' . esc_html( function_exists( 'orego_base_symbol' ) ? orego_base_symbol() : '$' ) . ')</span></label><input type="number" step="1" min="0" name="og_deposit" id="og_deposit" value="' . esc_attr( $m( 'og_deposit' ) ) . '" style="width:100%" placeholder="0 = no deposit"></p>';
 	echo '</div>';
 
 	echo '<p style="color:#646970;margin:0">Long-rental discounts are set in Your Cars → Discounts. The deposit is refundable and collected at pick-up.</p>';
@@ -398,7 +398,7 @@ function orego_rules_page() {
 	var $=function(id){return document.getElementById(id)},form=$('ogc-form');if(!form)return;
 	var cars=JSON.parse($('ogc-data').textContent||'[]'),list=$('ogc-list'),dirty=$('ogc-dirty');
 	function n(v){v=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(v)?0:v}
-	function money(v){var a=Math.abs(v),s=a.toLocaleString('en-US',{minimumFractionDigits:a%1?2:0,maximumFractionDigits:2});return (v<0?'-$':'$')+s}
+	function money(v){var a=Math.abs(v),s=a.toLocaleString('en-US',{minimumFractionDigits:a%1?2:0,maximumFractionDigits:2});var c=<?php echo wp_json_encode( function_exists( 'orego_base_money' ) ? orego_base_money( 1111 ) : '$1,111' ); ?>;return (v<0?'-':'')+c.replace('1,111',s)}
 	function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 	function sel(rule){var v=rule.querySelector('[name="disc_cars[]"]').value;return v?v.split(',').map(Number):[]}
 	function rules(){var R=[];[].forEach.call(list.querySelectorAll('.ogc-rule'),function(r){var d=parseInt(r.querySelector('[name="disc_days[]"]').value,10),p=n(r.querySelector('[name="disc_pct[]"]').value);R.push({el:r,days:d>1?d:0,pct:p>0?Math.min(90,p):0,cars:sel(r)})});return R}

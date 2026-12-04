@@ -174,7 +174,7 @@ function orego_bk_info( $id ) {
 	);
 }
 
-/** Booking currency: [code, rate from USD]. A booking keeps the currency and rate it was made with. */
+/** Booking currency: [code, rate from the booking system currency]. A booking keeps the currency and rate it was made with. */
 function orego_bk_cur( $id = null ) {
 	if ( $id ) {
 		$c = (string) get_post_meta( $id, 'og_cur', true );
@@ -182,12 +182,14 @@ function orego_bk_cur( $id = null ) {
 			$r = (float) get_post_meta( $id, 'og_rate', true );
 			return array( $c, $r > 0 ? $r : 1 );
 		}
-		return array( 'USD', 1 ); // bookings made before the setting existed
+		return array( function_exists( 'orego_base_cur' ) ? orego_base_cur() : 'USD', 1 ); // bookings made before the setting existed
 	}
 	// No booking yet: the currency the visitor chose on the site (sent with the quote and the booking form), else USD.
+	$bc = function_exists( 'orego_base_cur' ) ? orego_base_cur() : 'USD';
 	$rt = function_exists( 'orego_rates' ) ? orego_rates() : array( 'USD' => 1 );
-	$c  = isset( $_REQUEST['og_cur'] ) ? strtoupper( sanitize_key( wp_unslash( $_REQUEST['og_cur'] ) ) ) : 'USD';
-	$c  = preg_match( '/^[A-Z]{3}$/', $c ) && isset( $rt[ $c ] ) ? $c : 'USD'; // only currencies shown on the site
+	$rt[ $bc ] = $rt[ $bc ] ?? 1;
+	$c  = isset( $_REQUEST['og_cur'] ) ? strtoupper( sanitize_key( wp_unslash( $_REQUEST['og_cur'] ) ) ) : $bc;
+	$c  = preg_match( '/^[A-Z]{3}$/', $c ) && isset( $rt[ $c ] ) ? $c : $bc; // only currencies shown on the site
 	return array( $c, (float) ( $rt[ $c ] ?? 1 ) );
 }
 

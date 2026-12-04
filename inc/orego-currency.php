@@ -181,10 +181,12 @@ function orego_currency_format( $v, $code, $dec = null ) {
 function orego_currency_js_cfg() {
 	$curs  = array();
 	$rates = array();
+	$b     = function_exists( 'orego_base_cur' ) ? orego_usd_rate( orego_base_cur() ) : 1; // prices are saved in the booking system currency
+	$b     = $b > 0 ? $b : 1;
 	foreach ( orego_currency_list() as $c ) {
 		$curs[ $c['code'] ] = array( 's' => $c['symbol'], 'p' => $c['pos'], 'd' => $c['dec'] );
 		if ( $c['on'] ) {
-			$rates[ $c['code'] ] = (float) $c['rate'];
+			$rates[ $c['code'] ] = (float) $c['rate'] / $b;
 		}
 	}
 	return array( 'rates' => $rates, 'def' => orego_currency_default(), 'curs' => $curs, 'lmap' => (object) orego_currency_lang_map() );

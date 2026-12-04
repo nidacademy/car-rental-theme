@@ -53,7 +53,7 @@ function orego_mail_img( $att_id, $width = 560, $name = '' ) {
 /** Wording for each email. step: position in the tracker (0 = no tracker). */
 function orego_mail_types() {
 	return array(
-		'received'  => array( 'badge' => 'Request received', 'dot' => '#F59E0B', 'title' => 'We received your booking request', 'intro' => 'Thank you for choosing ' . orego_brand() . '. Your request is now with our team, and we will email you as soon as it is confirmed.', 'btn' => 'manage', 'step' => 1 ),
+		'received'  => array( 'badge' => 'Request received', 'dot' => '#F59E0B', 'title' => 'We received your booking request', 'intro' => 'Thank you for choosing ' . orego_mail_brand() . '. Your request is now with our team, and we will email you as soon as it is confirmed.', 'btn' => 'manage', 'step' => 1 ),
 		'confirmed' => array( 'badge' => 'Booking confirmed', 'dot' => '#22C55E', 'title' => 'Your car is reserved', 'intro' => 'Great news: your booking is confirmed. Your car will be cleaned, checked and ready for you on time.', 'btn' => 'manage', 'bring' => true, 'step' => 2 ),
 		'onroad'    => array( 'badge' => 'On the road', 'dot' => '#8B5CF6', 'title' => 'Enjoy your trip', 'intro' => 'You have picked up your car. Have a great trip! The details for returning it are below. If anything comes up on the road, reply to this email or call us.', 'btn' => 'manage', 'step' => 3 ),
 		'fees'      => array( 'badge' => 'Payment due', 'dot' => '#F59E0B', 'title' => 'Extra charges for your rental', 'intro' => 'After checking your rental, we added the extra charges below. You can pay them at our desk, or reply to this email to arrange payment.', 'btn' => 'manage', 'step' => 0 ),
@@ -73,11 +73,20 @@ function orego_mail_subjects( $type, $id ) {
 		'fees'      => 'Extra charges for your booking #' . $id,
 		'declined'  => 'About your booking request #' . $id,
 		'cancelled' => 'Your booking #' . $id . ' has been cancelled',
-		'completed' => 'Thank you for riding with ' . orego_brand() . ' (booking #' . $id . ')',
+		'completed' => 'Thank you for riding with ' . orego_mail_brand() . ' (booking #' . $id . ')',
 		'pickup'    => 'Reminder: your car is ready tomorrow (booking #' . $id . ')',
 		'return'    => 'Reminder: return tomorrow (booking #' . $id . ')',
 	);
 	return $s[ $type ] ?? ( 'Your booking #' . $id );
+}
+
+/** Subject of an email: the custom one from Your Cars -> Emails, else $fallback, else the default. */
+function orego_mail_subject_for( $type, $id, $fallback = '' ) {
+	$c = function_exists( 'orego_mail_text' ) ? orego_mail_text( $type, 'subject' ) : '';
+	if ( '' !== $c ) {
+		return orego_mail_fill( $c, $id );
+	}
+	return '' !== $fallback ? $fallback : orego_mail_subjects( $type, $id );
 }
 
 /** Pick-up / return data of a booking for the trip card. */
@@ -101,6 +110,11 @@ function orego_mail_layout( $o ) {
 	$cars = orego_purl( 'cars' );
 	$font = "'Helvetica Neue',Helvetica,Arial,sans-serif";
 	$ink  = '#111318';
+	$hero = function_exists( 'orego_mail_color' ) ? orego_mail_color( 'hero' ) : $ink;
+	$btnc = function_exists( 'orego_mail_color' ) ? orego_mail_color( 'button' ) : $ink;
+	$logo = function_exists( 'orego_mail_logo_url' ) ? orego_mail_logo_url() : $up . 'logo-light.png';
+	$lw   = function_exists( 'orego_mail_logo_width' ) ? orego_mail_logo_width() : 150;
+	$brand = function_exists( 'orego_mail_brand' ) ? orego_mail_brand() : orego_brand();
 
 	$h  = '<!doctype html><html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>' . $e( $o['title'] ) . '</title>';
 	$h .= '<style>body{margin:0!important;padding:0!important;width:100%!important;background:#EEF0F3}table{border-collapse:collapse}img{border:0;line-height:100%;outline:none;text-decoration:none}a{text-decoration:none}'
@@ -112,8 +126,8 @@ function orego_mail_layout( $o ) {
 	$h .= '<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">';
 
 	/* dark hero: logo, status, headline */
-	$h .= '<tr><td style="background:' . $ink . ';border-radius:22px 22px 0 0;" class="px" ><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
-	$h .= '<tr><td class="px" style="padding:30px 36px 0;"><a href="' . esc_url( $site ) . '"><img src="' . esc_url( $up . 'logo-light.png' ) . '" width="150" alt="' . esc_attr( orego_brand() ) . '" style="display:block;width:150px;height:auto;color:#ffffff;font:700 20px ' . $font . ';"></a></td></tr>';
+	$h .= '<tr><td style="background:' . $hero . ';border-radius:22px 22px 0 0;" class="px" ><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
+	$h .= '<tr><td class="px" style="padding:30px 36px 0;"><a href="' . esc_url( $site ) . '"><img src="' . esc_url( $logo ) . '" width="' . $lw . '" alt="' . esc_attr( $brand ) . '" style="display:block;width:' . $lw . 'px;max-width:100%;height:auto;color:#ffffff;font:700 20px ' . $font . ';"></a></td></tr>';
 	$h .= '<tr><td class="px" style="padding:34px 36px 0;font-family:' . $font . ';"><span style="display:inline-block;padding:7px 13px 7px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E5E7EB;"><span style="color:' . $o['dot'] . ';font-size:13px;">&#9679;</span>&nbsp; ' . $e( $o['badge'] ) . '</span></td></tr>';
 	$h .= '<tr><td class="px" style="padding:16px 36px 0;font-family:' . $font . ';"><h1 class="hero-h" style="margin:0;font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;">' . $e( $o['title'] ) . '</h1></td></tr>';
 	if ( ! empty( $o['ref'] ) ) {
@@ -203,11 +217,24 @@ function orego_mail_layout( $o ) {
 
 	/* button */
 	if ( ! empty( $o['btn'] ) ) {
-		$h .= '<tr><td class="px" align="center" style="padding:28px 36px 0;"><table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="' . $ink . '" style="border-radius:14px;"><a href="' . esc_url( $o['btn'][1] ) . '" style="display:inline-block;padding:16px 34px;font-family:' . $font . ';font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:14px;">' . $e( $o['btn'][0] ) . '&nbsp;&nbsp;&rarr;</a></td></tr></table></td></tr>';
+		$h .= '<tr><td class="px" align="center" style="padding:28px 36px 0;"><table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="' . $btnc . '" style="border-radius:14px;"><a href="' . esc_url( $o['btn'][1] ) . '" style="display:inline-block;padding:16px 34px;font-family:' . $font . ';font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:14px;">' . $e( $o['btn'][0] ) . '&nbsp;&nbsp;&rarr;</a></td></tr></table></td></tr>';
 	}
 
 	/* help */
-	$h .= '<tr><td class="px" style="padding:30px 36px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #EEF0F3;"><tr><td style="padding-top:22px;font-family:' . $font . ';font-size:14px;line-height:22px;color:#6B7280;text-align:center;"><b style="color:' . $ink . ';">Need help?</b><br>' . $e( $o['help'] ?? 'Just reply to this email and our team will get back to you.' ) . '</td></tr></table></td></tr>';
+		$help_def = 'Just reply to this email and our team will get back to you.';
+	$contact  = '';
+	if ( function_exists( 'orego_mail_settings' ) ) {
+		$ms = orego_mail_settings();
+		if ( '' !== trim( (string) $ms['help'] ) ) {
+			$help_def = (string) $ms['help'];
+		}
+		if ( empty( $o['admin'] ) ) {
+			foreach ( orego_mail_contact_lines() as $cl ) {
+				$contact .= '<br><span style="color:#9CA3AF;">' . $e( $cl[0] ) . ':</span> <a href="' . esc_url( $cl[2] ) . '" style="color:' . $ink . ';font-weight:600;text-decoration:none;">' . $e( $cl[1] ) . '</a>';
+			}
+		}
+	}
+$h .= '<tr><td class="px" style="padding:30px 36px 34px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #EEF0F3;"><tr><td style="padding-top:22px;font-family:' . $font . ';font-size:14px;line-height:22px;color:#6B7280;text-align:center;"><b style="color:' . $ink . ';">Need help?</b><br>' . $e( $o['help'] ?? $help_def ) . $contact . '</td></tr></table></td></tr>';
 	$h .= '</table></td></tr>';
 
 	/* footer */
@@ -216,7 +243,7 @@ function orego_mail_layout( $o ) {
 	foreach ( $links as $l => $u ) {
 		$fl[] = '<a href="' . esc_url( $u ) . '" style="color:#6B7280;text-decoration:none;font-weight:600;">' . $e( $l ) . '</a>';
 	}
-	$h .= '<tr><td align="center" style="padding:26px 16px 0;font-family:' . $font . ';font-size:13px;line-height:20px;color:#9CA3AF;">' . implode( '&nbsp;&nbsp;&middot;&nbsp;&nbsp;', $fl ) . '<br><span style="display:inline-block;padding-top:10px;">&copy; ' . wp_date( 'Y' ) . ' ' . esc_html( orego_brand() ) . ' &middot; Car rental</span></td></tr>';
+	$h .= '<tr><td align="center" style="padding:26px 16px 0;font-family:' . $font . ';font-size:13px;line-height:20px;color:#9CA3AF;">' . implode( '&nbsp;&nbsp;&middot;&nbsp;&nbsp;', $fl ) . '<br><span style="display:inline-block;padding-top:10px;">&copy; ' . wp_date( 'Y' ) . ' ' . esc_html( $brand ) . ' &middot; Car rental</span>' . ( function_exists( 'orego_mail_settings' ) && '' !== trim( (string) orego_mail_settings()['address'] ) ? '<br><span style="display:inline-block;padding-top:6px;">' . nl2br( $e( orego_mail_settings()['address'] ) ) . '</span>' : '' ) . '</td></tr>';
 	$h .= '</table></td></tr></table></body></html>';
 	return $h;
 }
@@ -289,7 +316,7 @@ function orego_mail_send( $to, $subject, $html, $headers = array(), $text = '' )
 		$m->AltBody = $text;
 	};
 	$from = function () {
-		return orego_brand();
+		return function_exists( 'orego_mail_from_name' ) ? orego_mail_from_name() : orego_brand();
 	};
 	add_action( 'phpmailer_init', $alt );
 	add_filter( 'wp_mail_from_name', $from );
@@ -307,7 +334,7 @@ function orego_mail_send_booking( $id, $type, $subject = '', $intro = '' ) {
 	if ( ! $html || ! is_email( $i['email'] ) ) {
 		return false;
 	}
-	return orego_mail_send( $i['email'], $subject ? $subject : orego_mail_subjects( $type, $id ), $html, array( 'Reply-To: ' . get_option( 'admin_email' ) ) );
+	return orego_mail_send( $i['email'], orego_mail_subject_for( $type, $id, $subject ), $html, array( 'Reply-To: ' . ( function_exists( 'orego_mail_reply_to' ) ? orego_mail_reply_to() : get_option( 'admin_email' ) ) ) );
 }
 
 function orego_mail_booking_html( $id, $type, $intro = '' ) {
@@ -318,7 +345,10 @@ function orego_mail_booking_html( $id, $type, $intro = '' ) {
 	}
 	$cars  = orego_purl( 'cars' );
 	$rules = function_exists( 'orego_rules' ) ? orego_rules() : array();
-	$intro = $intro ? $intro : $t['intro'];
+	$c_intro = function_exists( 'orego_mail_text' ) ? orego_mail_text( $type, 'intro' ) : '';
+	$c_title = function_exists( 'orego_mail_text' ) ? orego_mail_text( $type, 'title' ) : '';
+	$intro   = '' !== $c_intro ? orego_mail_fill( $c_intro, $id ) : ( $intro ? $intro : $t['intro'] );
+	$t['title'] = '' !== $c_title ? orego_mail_fill( $c_title, $id ) : $t['title'];
 	$intro = trim( preg_split( "/\n\nPlease bring:/", $intro )[0] );
 	$boxes = array();
 	if ( ! empty( $t['bring'] ) && ! empty( $rules['bring'] ) ) {
@@ -373,6 +403,7 @@ function orego_mail_send_admin( $id ) {
 		'boxes' => $boxes,
 		'btn'   => array( 'Review the request', admin_url( 'post.php?post=' . $id . '&action=edit' ) ),
 		'help'  => 'Reply to this email to write to the customer directly.',
+		'admin' => true,
 	) );
 	return orego_mail_send( get_option( 'admin_email' ), 'New booking request #' . $id . ' - ' . get_the_title( $i['car'] ), $html, array( 'Reply-To: ' . $i['email'] ) );
 }

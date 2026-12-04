@@ -47,6 +47,9 @@ function orego_dash_ymd_diff( $a, $b ) {
 
 function orego_dash_money( $v ) {
 	$v = (float) $v;
+	if ( function_exists( 'orego_base_money' ) ) { // booking system currency
+		return orego_base_money( $v );
+	}
 	return '$' . number_format( $v, floor( $v ) == $v ? 0 : 2 );
 }
 

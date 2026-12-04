@@ -613,6 +613,17 @@
                 "_elementor_data": "[{\"id\":\"3a34ba3\",\"elType\":\"container\",\"isInner\":false,\"settings\":{\"boxed_width\":{\"unit\":\"px\",\"size\":1200,\"sizes\":[]},\"flex_direction\":\"column\",\"padding\":{\"unit\":\"px\",\"top\":\"88\",\"right\":\"24\",\"bottom\":\"104\",\"left\":\"24\",\"isLinked\":false},\"padding_mobile\":{\"unit\":\"px\",\"top\":\"56\",\"right\":\"20\",\"bottom\":\"72\",\"left\":\"20\",\"isLinked\":false},\"flex_gap\":{\"column\":\"14\",\"row\":\"14\",\"unit\":\"px\",\"isLinked\":true},\"background_background\":\"classic\",\"background_color\":\"#FAF7F2\"},\"elements\":[{\"id\":\"e4986e4\",\"elType\":\"widget\",\"widgetType\":\"heading\",\"elements\":[],\"settings\":{\"title\":\"Legal\",\"header_size\":\"div\",\"title_color\":\"#9A7434\",\"align\":\"center\",\"typography_typography\":\"custom\",\"typography_font_family\":\"Cairo\",\"typography_font_size\":{\"unit\":\"px\",\"size\":13,\"sizes\":[]},\"typography_font_weight\":\"700\",\"typography_text_transform\":\"uppercase\",\"typography_letter_spacing\":{\"unit\":\"px\",\"size\":3,\"sizes\":[]}}},{\"id\":\"82030e1\",\"elType\":\"widget\",\"widgetType\":\"heading\",\"elements\":[],\"settings\":{\"title\":\"Privacy policy\",\"header_size\":\"h1\",\"title_color\":\"#15171C\",\"align\":\"center\",\"typography_typography\":\"custom\",\"typography_font_family\":\"Cairo\",\"typography_font_size\":{\"unit\":\"px\",\"size\":46,\"sizes\":[]},\"typography_font_size_mobile\":{\"unit\":\"px\",\"size\":32,\"sizes\":[]},\"typography_font_weight\":\"800\",\"typography_line_height\":{\"unit\":\"em\",\"size\":1.12,\"sizes\":[]}}},{\"id\":\"2957c55\",\"elType\":\"widget\",\"widgetType\":\"text-editor\",\"elements\":[],\"settings\":{\"editor\":\"<p>How we collect, use and protect your personal information.<\\\/p>\",\"text_color\":\"#6B7280\",\"align\":\"center\",\"typography_typography\":\"custom\",\"typography_font_family\":\"Cairo\",\"typography_font_size\":{\"unit\":\"px\",\"size\":17,\"sizes\":[]},\"typography_font_size_mobile\":{\"unit\":\"px\",\"size\":16,\"sizes\":[]},\"typography_line_height\":{\"unit\":\"em\",\"size\":1.75,\"sizes\":[]},\"_margin\":{\"unit\":\"px\",\"top\":\"0\",\"right\":\"0\",\"bottom\":\"34\",\"left\":\"0\",\"isLinked\":false}}},{\"id\":\"d37b7d8\",\"elType\":\"widget\",\"widgetType\":\"text-editor\",\"settings\":{\"editor\":\"<p class=\\\"og-legal-upd\\\">Last updated: 27 October 2026<\\\/p><h2>1. Who we are<\\\/h2><p>Exotic Cars rents cars to travellers. This policy explains what personal information we collect on this website, why, and the choices you have.<\\\/p><h2>2. What we collect<\\\/h2><ul><li><b>When you book:<\\\/b> your name, email, phone number, rental dates, pick-up and return places, extras and any notes you write.<\\\/li><li><b>When you contact us:<\\\/b> your name, email, phone (if given) and your message.<\\\/li><li><b>Payments:<\\\/b> card payments are handled by Stripe on its own secure page. We never see or store your card number; we only receive the payment result.<\\\/li><li><b>Your preferences:<\\\/b> your language, currency, light or dark mode and favourite cars are saved in your own browser (local storage), not on our servers.<\\\/li><\\\/ul><h2>3. Why we use it<\\\/h2><ul><li>To handle your booking: confirm it, send reminders, prepare the car and contact you if needed.<\\\/li><li>To answer your questions.<\\\/li><li>To meet our legal and accounting duties.<\\\/li><\\\/ul><p>We do not sell your information and we do not send marketing emails unless you ask for them.<\\\/p><h2>4. Who we share it with<\\\/h2><ul><li>Our hosting provider and email service, to run the website and send emails.<\\\/li><li>Stripe, if you pay by card.<\\\/li><li>Map tiles are loaded from OpenStreetMap, and translations may use Google Translate; these services receive your IP address as part of normal web traffic.<\\\/li><li>Authorities, when the law requires it (for example for traffic fines).<\\\/li><\\\/ul><h2>5. How long we keep it<\\\/h2><p>Booking information is kept for as long as needed for the rental and for our legal and accounting duties, then deleted.<\\\/p><h2>6. Your rights<\\\/h2><p>You can ask to see, correct or delete your personal information, or object to how we use it. This is your right under Moroccan law 09-08 and, for visitors from the European Union, the GDPR. Contact us from the <a href=\\\"\\\/contact-us\\\/\\\">Contact us<\\\/a> page.<\\\/p><h2>7. Changes<\\\/h2><p>We may update this policy. The date at the top shows the latest version.<\\\/p>\",\"_css_classes\":\"og-legal\"},\"elements\":[]}]}]",
                 "_elementor_migrations_state_d2a1": "4.3.5:4619a43acdb71a3fd22ba7518aa0a7ef"
             }
+        },
+        {
+            "old_id": 9001,
+            "key": "blog",
+            "slug": "blog",
+            "title": "Blog",
+            "content": "",
+            "excerpt": "Travel tips, driving guides and news to help you plan your next trip.",
+            "menu_order": 0,
+            "parent": 0,
+            "meta": {}
         }
     ],
     "cars": [
@@ -1216,6 +1227,18 @@
                     "url": "{{SITE}}\/cars\/?f_type=luxury",
                     "classes": [],
                     "target": ""
+                },
+                {
+                    "old_id": 9101,
+                    "parent": 0,
+                    "order": 40,
+                    "title": "",
+                    "type": "post_type",
+                    "object": "page",
+                    "object_id": 9001,
+                    "url": "{{SITE}}\/blog\/",
+                    "classes": [],
+                    "target": ""
                 }
             ]
         }
@@ -1522,7 +1545,8 @@
         "my-booking": 323,
         "terms": 324,
         "privacy": 3,
-        "home": 17
+        "home": 17,
+        "blog": 9001
     },
     "media_ids": {
         "logo": 254,
@@ -1532,6 +1556,36 @@
     },
     "front": {
         "show_on_front": "page",
-        "page_on_front": 253
-    }
+        "page_on_front": 253,
+        "page_for_posts": 9001
+    },
+    "posts": [
+        {
+            "slug": "choose-the-right-rental-car",
+            "title": "How to choose the right rental car for your trip",
+            "category": "Guides",
+            "date": "2026-11-03 10:00:00",
+            "thumb": 282,
+            "excerpt": "City break, family holiday or a long road trip? Here is how to pick the car that fits your plans and your budget.",
+            "content": "<p>The right car makes a trip easier, safer and often cheaper. Before you book, take two minutes to think about where you are going, who is coming with you and how much you will carry.<\/p>\n<h2>1. Start with the people and the bags<\/h2>\n<p>Count everyone, then count the suitcases. A small city car is perfect for two people with hand luggage. A family of four with big bags will be far more comfortable in a sedan or an SUV with a large boot.<\/p>\n<h2>2. Think about the roads<\/h2>\n<ul>\n<li><strong>City streets:<\/strong> a compact car is easy to park and uses little fuel.<\/li>\n<li><strong>Motorways:<\/strong> a sedan is quiet and stable at speed.<\/li>\n<li><strong>Mountains or tracks:<\/strong> choose an SUV with more ground clearance.<\/li>\n<\/ul>\n<h2>3. Manual or automatic?<\/h2>\n<p>Automatic cars are relaxing in heavy traffic and on hills. Manual cars are often cheaper to rent. If you are not used to a manual gearbox, an automatic is worth the small extra cost.<\/p>\n<h2>4. Compare the full price<\/h2>\n<p>Look beyond the daily price. Check the deposit, the fuel policy and any extras like a child seat or a second driver. Longer rentals usually get a lower price per day, so a week can cost less than you think.<\/p>\n<blockquote>Tip: book early for holidays and weekends. The most popular cars go first.<\/blockquote>\n<p>Ready to choose? Browse our fleet, pick your dates and see the total price before you book.<\/p>"
+        },
+        {
+            "slug": "driving-in-a-new-city-tips",
+            "title": "8 tips for driving in a city you do not know",
+            "category": "Travel tips",
+            "date": "2026-11-17 10:00:00",
+            "thumb": 281,
+            "excerpt": "New roads, new signs and new habits. These simple tips will help you drive with confidence from the first day.",
+            "content": "<p>Driving somewhere new is part of the adventure. A little preparation turns it from stressful to fun.<\/p>\n<ol>\n<li><strong>Plan the first drive.<\/strong> Look at the route from the pick-up point to your hotel before you leave.<\/li>\n<li><strong>Download offline maps.<\/strong> Your phone signal may drop in tunnels or in the countryside.<\/li>\n<li><strong>Learn the local rules.<\/strong> Speed limits, roundabouts and right of way can be different from home.<\/li>\n<li><strong>Avoid rush hour on day one.<\/strong> Give yourself time to get used to the car.<\/li>\n<li><strong>Know where to park.<\/strong> Many city centres have paid zones. Look for a car park near your hotel.<\/li>\n<li><strong>Keep your papers close.<\/strong> Carry your licence, ID and the rental agreement in the car.<\/li>\n<li><strong>Fill up before you return.<\/strong> Find a petrol station near the return point.<\/li>\n<li><strong>Take breaks.<\/strong> On long drives, stop every two hours to rest.<\/li>\n<\/ol>\n<h2>If something goes wrong<\/h2>\n<p>Stay calm, park somewhere safe and call us. Our team will tell you what to do next, day or night.<\/p>"
+        },
+        {
+            "slug": "pick-up-and-return-checklist",
+            "title": "Pick-up and return: a simple checklist",
+            "category": "Rental tips",
+            "date": "2026-12-01 10:00:00",
+            "thumb": 330,
+            "excerpt": "Five minutes at pick-up and return saves time and avoids surprises. Here is exactly what to check.",
+            "content": "<p>Most rental problems are easy to avoid. Use this checklist when you collect the car and when you bring it back.<\/p>\n<h2>When you pick up the car<\/h2>\n<ul>\n<li>Bring your driving licence, ID and the card used for the deposit.<\/li>\n<li>Walk around the car and point out any scratch or dent. We note them in your handover record.<\/li>\n<li>Check the fuel level and the mileage, and make sure they match the record.<\/li>\n<li>Test the lights, the air conditioning and the wipers.<\/li>\n<li>Ask how to reach us if you need help on the road.<\/li>\n<\/ul>\n<h2>When you return the car<\/h2>\n<ul>\n<li>Arrive on time. Late returns may cost an extra day.<\/li>\n<li>Return the car with the same fuel level.<\/li>\n<li>Take your belongings: check the boot, the glovebox and under the seats.<\/li>\n<li>Walk around the car with our team and sign the return record.<\/li>\n<\/ul>\n<blockquote>Your deposit is released once the car comes back in the same condition.<\/blockquote>\n<p>Questions about your booking? Open <strong>My booking<\/strong> or contact us any time.<\/p>"
+        }
+    ]
 }
